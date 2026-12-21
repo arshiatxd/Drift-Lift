@@ -4,6 +4,18 @@ All notable changes to **Drift Lift** will be documented in this file.
 
 ---
 
+## [1.2.0] — 2026-12-21
+
+### Highlights & Major Improvements
+- **Overhauled Anti-Drift Engine (Median + MAD Calibration)**: Replaced arithmetic-mean calibration with outlier-immune **Median + MAD (Median Absolute Deviation)** robust statistics and trimmed inlier centroid estimation. Spikes, spring-return bounce, or accidentally nudging the stick during **Auto Fix** no longer skews center offsets or inflates deadzones.
+- **Schmitt-Trigger Hysteresis Deadzones**: Added per-stick dual-threshold hysteresis (`enterDz` / `exitDz`) with continuous scaled radial mapping to eliminate micro-chatter when worn potentiometers oscillate right on the deadzone boundary.
+- **True 1€ (One Euro) Velocity-Adaptive Smoothing**: Replaced the fixed step-notched smoother with a timestamped Casiez **1€ Filter** per axis, damping slow potentiometer jitter while staying instant and notch-free on fast flicks and resetting cleanly to zero when released.
+- **Snapback Rebound Guard**: Detects and suppresses brief opposite-direction overshoot spikes after releasing full thumbstick tilt while immediately passing intentional counter-deflections through without delay.
+- **Dwell-Gated, Aim-Safe Adaptive Recentering**: Replaced instant 120ms recentering with exact periodic-recompute variance tracking (eliminating long-session IEEE-754 cancellation drift), velocity and near-center proximity gates, and slow exponential drift absorption so holding aim off-center never hijacks your crosshair.
+- **Leaner Self-Contained Builds & Duplicate Button Cleanup**: Trimmed unused non-English runtime satellite resources (`SatelliteResourceLanguages=en`) while keeping full self-contained `.NET 10.0` portability for new Windows PCs, and kept the **Auto Fix Drift** trigger cleanly in the titlebar.
+
+---
+
 ## [1.1.0] — 2026-11-03
 
 ### Highlights & Major Improvements

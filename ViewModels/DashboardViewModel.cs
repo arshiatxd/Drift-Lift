@@ -903,7 +903,7 @@ namespace DriftLift.ViewModels
                 }
                 var batInfo = _activeProfile.Physical.GetBatteryInfo();
                 string connType = batInfo.IsWireless ? "Bluetooth" : "USB";
-                DeviceFirmwareText = $"{connType} • v1.1.0";
+                DeviceFirmwareText = $"{connType} • v1.2.0";
                 DeviceSerialText = _activeProfile.Physical is PlayStationController ps
                     ? $"VID_{ps.VendorId:X4}&PID_{ps.ProductId:X4}"
                     : _activeProfile.Physical.DeviceId;
@@ -2294,12 +2294,12 @@ namespace DriftLift.ViewModels
             SaveCalibrationToSettings();
 
             StepPromptText = $"Auto Fix applied — L: ({lx:+0.00;-0.00}, {ly:+0.00;-0.00}) {LeftStickDeadzone:F0}% | R: ({rx:+0.00;-0.00}, {ry:+0.00;-0.00}) {RightStickDeadzone:F0}%";
-            StepSubPromptText = "Center offsets, asymmetric span normalization, and deadzones are locked and saved.";
+            StepSubPromptText = "Median+MAD center lock, hysteresis deadzone, 1€ anti-jitter filter, and snapback guard are active.";
 
             if (Application.Current?.MainWindow?.IsVisible == true)
             {
                 DriftLift.Views.Windows.CustomMessageDialog.Show(
-                    $"Auto Fix completed and saved!\n\nLeft Stick: Offset ({lx:+0.000;-0.000}, {ly:+0.000;-0.000}) • Deadzone {LeftStickDeadzone:F0}%\nRight Stick: Offset ({rx:+0.000;-0.000}, {ry:+0.000;-0.000}) • Deadzone {RightStickDeadzone:F0}%\n\nAsymmetric range normalization and anti-jitter filtering are active.",
+                    $"Auto Fix completed and saved!\n\nLeft Stick: Offset ({lx:+0.000;-0.000}, {ly:+0.000;-0.000}) • Deadzone {LeftStickDeadzone:F0}%\nRight Stick: Offset ({rx:+0.000;-0.000}, {ry:+0.000;-0.000}) • Deadzone {RightStickDeadzone:F0}%\n\nMedian+MAD outlier-immune calibration, hysteresis deadzones, 1€ velocity-adaptive filtering, and snapback guard are active.",
                     "DriftLift Auto Fix", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
@@ -2488,9 +2488,11 @@ namespace DriftLift.ViewModels
                     _activeProfile.Drift.Profile.RightStick.DeadzoneRadius = 0.05;
                     _activeProfile.Drift.Profile.LeftStick.OuterDeadzone = 0.98;
                     _activeProfile.Drift.Profile.RightStick.OuterDeadzone = 0.98;
+                    _activeProfile.Drift.Profile.LeftStick.DeadzoneHysteresis = 0.008;
+                    _activeProfile.Drift.Profile.RightStick.DeadzoneHysteresis = 0.008;
                     _activeProfile.Drift.Profile.LeftStick.Sensitivity = 1.0;
                     _activeProfile.Drift.Profile.RightStick.Sensitivity = 1.0;
-                    _activeProfile.Drift.ResetMetrics();
+                    _activeProfile.Drift.ResetCalibrationState();
                 }
                 SaveCalibrationToSettings();
                 CalibrationStep = 1;

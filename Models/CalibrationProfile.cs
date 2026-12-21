@@ -13,14 +13,20 @@ namespace DriftLift.Models
     {
         public double CenterOffsetX { get; set; }
         public double CenterOffsetY { get; set; }
-        public double DeadzoneRadius { get; set; } = 0.05; 
-        public double OuterDeadzone { get; set; } = 0.99; 
-        public double AntiDeadzone { get; set; } = 0.0; 
-        public double AxialDeadzoneX { get; set; } = 0.0; 
-        public double AxialDeadzoneY { get; set; } = 0.0; 
+        public double DeadzoneRadius { get; set; } = 0.05;
+        public double DeadzoneHysteresis { get; set; } = 0.008;
+        public double OuterDeadzone { get; set; } = 0.99;
+        public double AntiDeadzone { get; set; } = 0.0;
+        public double AxialDeadzoneX { get; set; } = 0.0;
+        public double AxialDeadzoneY { get; set; } = 0.0;
         public bool AutoCalibrate { get; set; } = true;
+        public bool EnableAdaptiveRecentering { get; set; } = true;
+        public bool EnableOneEuroFilter { get; set; } = true;
+        public double FilterMinCutoff { get; set; } = 2.0;
+        public double FilterBeta { get; set; } = 0.35;
+        public bool EnableSnapbackGuard { get; set; } = true;
         public double Sensitivity { get; set; } = 1.0;
-        public double MaxDriftThreshold { get; set; } = 0.3; 
+        public double MaxDriftThreshold { get; set; } = 0.3;
         public ResponseCurveType CurveType { get; set; } = ResponseCurveType.Linear;
     }
     public class TriggerSettings
